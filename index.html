@@ -85,7 +85,7 @@ function frame(){t+=.016;swirl*=.992;x.clearRect(0,0,400,460);x.fillStyle='#fff'
  requestAnimationFrame(frame)}
 let last=null,asked=false;
 function motion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(last){const d=Math.abs(a.x-last.x)+Math.abs(a.y-last.y)+Math.abs(a.z-last.z);if(d>12)shake(Math.min(.7,d/45))}last={x:a.x,y:a.y,z:a.z}}
-function listen(){if(asked)return;asked=true;try{const M=window.DeviceMotionEvent;if(!M)return;if(M.requestPermission)M.requestPermission().then(s=>{if(s==='granted')addEventListener('devicemotion',motion)}).catch(()=>{asked=false});else addEventListener('devicemotion',motion)}catch(e){}}
+function listen(){return;if(asked)return;asked=true;try{const M=window.DeviceMotionEvent;if(!M)return;if(M.requestPermission)M.requestPermission().then(s=>{if(s==='granted')addEventListener('devicemotion',motion)}).catch(()=>{asked=false});else addEventListener('devicemotion',motion)}catch(e){}}
 let px=null,py=null,moved=0;
 el.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;moved=0;el.setPointerCapture(e.pointerId)});
 el.addEventListener('pointermove',e=>{if(px===null)return;const d=Math.hypot(e.clientX-px,e.clientY-py);if(d>18){shake(Math.min(.5,d/120));moved+=d;px=e.clientX;py=e.clientY}});
